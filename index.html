@@ -88,18 +88,18 @@ header nav.top a:hover{background:var(--panel2)}
 .home-hero,.home-section{padding:clamp(20px,4vw,36px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,rgba(88,101,242,.18),rgba(17,21,39,.88) 65%)}
 .home-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:14px 0 8px}
 .home-hero p,.home-section-head p{color:var(--muted)}
-.home-kicker,.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+.home-kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
 .home-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.home-actions a{text-decoration:none}
 .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .home-section-head h2{margin:0}.home-section-head p{margin:4px 0}
-.status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.status-card,.feature-card{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
-.status-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.status-symbol{font-size:20px}.status-dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.status-card[data-state=online] .status-dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.status-card[data-state=offline] .status-dot{background:var(--bad)}
-.status-card h3{margin:13px 0 4px}.status-meta,.feature-card span{font-size:12px;color:var(--muted)}
-.status-refresh{border:0;background:none;color:var(--acc2);cursor:pointer}
+.feature-card{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.host-status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.host-status-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.host-status-card h3{margin:0 0 12px}
+.host-status-badge{display:flex;min-height:32px;align-items:center}
+.host-status-card img{display:block;max-width:100%;height:auto}
+.host-status-card p{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.feature-card span{font-size:12px;color:var(--muted)}
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .feature-card strong{display:block;margin-bottom:5px}.maintenance-note{padding:13px;border:1px solid var(--warn);border-radius:12px;color:var(--warn)}
 .team-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(3,6,16,.78);backdrop-filter:blur(8px)}
@@ -116,14 +116,92 @@ header nav.top a:hover{background:var(--panel2)}
 .login-panel>*{position:relative}.login-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border:1px solid rgba(125,137,255,.42);border-radius:18px;background:linear-gradient(145deg,rgba(88,101,242,.32),rgba(30,35,64,.85));font-size:28px;box-shadow:0 10px 30px rgba(88,101,242,.22)}
 .login-panel .big{font-size:clamp(25px,4vw,34px);letter-spacing:-.03em}.login-panel .hint{max-width:580px;margin:10px auto 16px;line-height:1.7}.login-panel .btn{padding:11px 20px;box-shadow:0 8px 25px rgba(88,101,242,.24)}
 @media(max-width:760px){.layout{grid-template-columns:1fr}nav.tabs{flex-direction:row;overflow:auto;position:static}.two{grid-template-columns:1fr}}
-@media(max-width:760px){.status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.site-footer{margin-top:32px}.footer-row{align-items:flex-start;flex-direction:column}.consent-banner{right:10px;bottom:10px;width:calc(100vw - 20px)}.status-grid,.team-panel-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.site-footer{margin-top:32px}.footer-row{align-items:flex-start;flex-direction:column}.consent-banner{right:10px;bottom:10px;width:calc(100vw - 20px)}.team-panel-grid{grid-template-columns:1fr}}
+/* ---------- Spiele (Arcade) ---------- */
+#modes{display:flex;gap:6px}#modes .mode{background:transparent;border:1px solid transparent;color:var(--text);padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+#modes .mode:hover{background:var(--panel2)}#modes .mode.on{background:var(--acc);border-color:var(--acc2)}
+.ar{display:flex;flex-direction:column;gap:14px}.ar-teaser{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);max-width:640px;margin-left:auto;margin-right:auto}
+.ar-bar{justify-content:space-between}.ar-wallet{display:flex;align-items:center;gap:8px;font-size:18px}.ar-wallet b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--warn)}
+.ar-coin-ico{display:inline-block;animation:ar-bob 3s ease-in-out infinite}.ar-boost{border-color:var(--warn);color:var(--warn)}
+.ar-tabs{display:flex;gap:6px;flex-wrap:wrap}.ar-tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.ar-tab:hover{color:var(--text)}.ar-tab.on{background:var(--acc);border-color:var(--acc2);color:#fff}.ar-tab .n{margin-left:8px;font-size:11px;opacity:.75}
+.ar-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ar-game{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--text);transition:transform .15s,border-color .15s,box-shadow .15s}
+.ar-game:hover{transform:translateY(-3px);border-color:var(--acc2);box-shadow:0 12px 28px rgba(88,101,242,.22)}.ar-game .emo{font-size:34px;line-height:1}.ar-game b{font-size:16px}
+.ar-game .dsc{font-size:12.5px;color:var(--muted);flex:1}.pill.stk{border-color:var(--warn);color:var(--warn)}
+.ar-pick{border-color:var(--acc2)}.ar-bet.off{opacity:.4}.ar-recent table{margin-top:6px}.ar-foot{text-align:center;margin-top:4px}
+.ar-stage{position:relative;overflow:hidden;padding:16px;min-height:340px}.ar-stage.ar-win{box-shadow:0 0 0 2px var(--ok),0 14px 44px rgba(62,207,142,.25)}
+.ar-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.ar-title{font-size:18px;flex:1;min-width:140px}
+.ar-dots{display:flex;gap:6px;margin:4px 0 10px}.ar-dots i{width:34px;height:6px;border-radius:3px;background:var(--panel2);transition:background .3s}.ar-dots i.done{background:var(--ok)}.ar-dots i.now{background:var(--acc2)}
+.ar-q{font-size:22px;font-weight:700;margin:6px 0 4px;white-space:pre-wrap;word-break:break-word;animation:ar-in .35s ease both}.ar-q.big{font-size:44px;letter-spacing:6px;text-align:center}.ar-q.flag{font-size:84px;line-height:1.1;text-align:center;letter-spacing:0;font-family:"Twemoji Country Flags","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.ar-head{color:var(--muted);font-size:13px;margin-bottom:10px}.ar-body{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.ar-opts{display:grid;grid-template-columns:1fr;gap:10px}.ar-opts.two{grid-template-columns:1fr 1fr}@media(min-width:620px){.ar-opts{grid-template-columns:1fr 1fr}}
+.ar-opt{display:flex;align-items:center;gap:10px;justify-content:center;background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:14px 12px;font-size:16px;font-weight:600;cursor:pointer;color:var(--text);transition:transform .12s,border-color .15s,background .15s;animation:ar-in .35s ease both}
+.ar-opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc2)}.ar-opt:active:not(:disabled){transform:scale(.97)}.ar-opt .e{font-size:24px}
+.ar-opt.good{background:rgba(62,207,142,.22);border-color:var(--ok);animation:ar-pulse .5s ease}.ar-opt.bad{background:rgba(255,107,107,.2);border-color:var(--bad)}.ar-opt:disabled{cursor:default}
+.ar-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;max-width:min(100%,calc(var(--cols)*88px));margin:0 auto;width:100%}
+.ar-grid.col{gap:6px;max-width:min(100%,calc(var(--cols)*64px))}.ar-grid.blocks{gap:6px}
+.ar-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5vw,34px);font-weight:800;background:var(--panel2);border:2px solid var(--line);border-radius:12px;cursor:pointer;color:var(--text);padding:0;transition:transform .12s,background .15s,border-color .15s;min-width:0}
+.ar-grid.col .ar-cell{border-radius:50%;font-size:clamp(18px,4vw,28px)}
+.ar-cell:hover:not(:disabled){transform:scale(1.06);border-color:var(--acc2)}.ar-cell:disabled{cursor:default}.ar-cell.colhi{background:rgba(125,137,255,.22)}
+.ar-cell.c-open{background:#26305c;border-color:var(--acc2)}.ar-cell.c-done{background:rgba(62,207,142,.16);border-color:var(--ok)}.ar-cell.c-bad{background:rgba(255,107,107,.2);border-color:var(--bad)}
+.ar-cell.c-fixed{background:#2a3157;color:var(--acc2);cursor:default}.ar-cell.c-mine{background:#7a1f1f;border-color:var(--bad)}.ar-cell.c-sel{background:rgba(255,200,87,.2);border-color:var(--warn);color:var(--warn)}
+.ar-cell.sel2{outline:3px solid var(--warn);outline-offset:1px}.ar-cell.pop{animation:ar-pop .38s cubic-bezier(.3,1.6,.5,1) both}.ar-cell.boom{animation:ar-boom .5s ease both}.ar-cell.dig{animation:ar-dig .25s linear infinite}
+.ar-cell.n1{color:#6aa8ff}.ar-cell.n2{color:#3ecf8e}.ar-cell.n3{color:#ff6b6b}.ar-cell.n4{color:#b88cff}.ar-cell.n5,.ar-cell.n6{color:#ffc857}
+.ar-pad{display:flex;gap:8px;justify-content:center;margin-top:12px}.ar-pad .btn{min-width:54px;font-size:20px}
+.ar-input{display:flex;flex-direction:column;gap:8px;max-width:420px;width:100%;margin:0 auto}.ar-input input{font-size:18px;padding:11px 12px;text-align:center}
+.ar-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ar-act{font-size:16px;padding:11px 20px}.ar-act.go{background:var(--ok);color:#06251a}.ar-act.wait{background:#c0392b}
+.ar-act.big{font-size:22px;padding:22px 34px;min-width:min(100%,320px);transition:transform .1s,background .12s}.ar-act.big:active{transform:scale(.96)}
+.ar-wordle{display:flex;flex-direction:column;gap:6px;align-items:center}.ar-wrow{display:flex;gap:6px}
+.ar-tile{width:clamp(40px,11vw,54px);height:clamp(40px,11vw,54px);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;border:2px solid var(--line);border-radius:8px;background:var(--panel2);text-transform:uppercase}
+.ar-tile.s-g{background:#2f9e6d;border-color:#2f9e6d}.ar-tile.s-y{background:#b8902b;border-color:#b8902b}.ar-tile.s-b{background:#3a3f5c;border-color:#3a3f5c}.ar-tile.flip{animation:ar-flip .55s ease both}
+.ar-hangwrap{display:flex;flex-direction:column;align-items:center;gap:8px}.ar-hang{width:150px;height:175px}.ar-hang path,.ar-hang circle{fill:none;stroke:var(--text);stroke-width:5;stroke-linecap:round}
+.ar-hang .gal{stroke:var(--muted)}.ar-hang .hide{opacity:0}.ar-hang .show{opacity:1;animation:ar-draw .5s ease both;stroke-dasharray:90;stroke:var(--bad)}.ar-used{font-size:13px;color:var(--muted);letter-spacing:2px}
+.ar-bj{display:flex;flex-direction:column;gap:14px;align-items:center}.ar-hand{display:flex;flex-direction:column;align-items:center;gap:6px}.ar-hand .hl{font-weight:700;color:var(--muted)}.ar-hand .cs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ar-pcard{width:58px;height:82px;border-radius:9px;background:#f4f5ff;color:#16182c;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;box-shadow:0 5px 14px rgba(0,0,0,.4)}
+.ar-pcard.back{background:repeating-linear-gradient(45deg,#4b57d6,#4b57d6 6px,#6a76f5 6px,#6a76f5 12px);color:transparent}.ar-pcard.deal{animation:ar-deal .4s ease both}.ar-pcard.small{transform:scale(.8);opacity:.6}.ar-pcard.flip{animation:ar-flipcard .55s ease both}
+.ar-cardrow{display:flex;gap:16px;align-items:center;justify-content:center}.ar-cardrow .ar-pcard:not(.small){width:84px;height:118px;font-size:40px}
+.ar-reels{display:flex;gap:12px;justify-content:center}.ar-reel{width:clamp(70px,20vw,100px);height:clamp(84px,24vw,120px);display:flex;align-items:center;justify-content:center;font-size:clamp(38px,11vw,56px);background:linear-gradient(#0d1020,#1c2142,#0d1020);border:3px solid var(--acc2);border-radius:14px;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.ar-reel.spin{animation:ar-spin .12s linear infinite}.ar-reel.land{animation:ar-land .4s cubic-bezier(.3,1.6,.5,1) both}
+.ar-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.ar-name{padding:10px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;transition:all .08s}.ar-name.hl{border-color:var(--warn);background:rgba(255,200,87,.2);transform:scale(1.06)}.ar-name.won{border-color:var(--ok);background:rgba(62,207,142,.25)}
+.ar-fx{display:flex;align-items:center;justify-content:center;gap:16px;min-height:120px;perspective:600px}
+.ar-coin3d{width:104px;height:104px;position:relative;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}.ar-coin3d .side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a3,#e0a82e);border:4px solid #b9851a;backface-visibility:hidden}.ar-coin3d .side.b{transform:rotateY(180deg)}
+.ar-ball{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;background:#1b1f38;border:5px solid var(--line)}.ar-ball.rot{background:#b02a2a}.ar-ball.schwarz{background:#15161f;border-color:#5b6190}.ar-ball.grün{background:#1f8a56}.ar-ball.land{animation:ar-land .45s cubic-bezier(.3,1.6,.5,1) both}
+.ar-die{min-width:84px;height:84px;padding:0 10px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;background:#f4f5ff;color:#16182c;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.4)}.ar-die.roll{animation:ar-roll .14s linear infinite}.ar-die.win{background:#7dffc0;animation:ar-pulse .5s ease}
+.ar-fx .who{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}.ar-fx .vs{color:var(--muted)}.ar-hand3{font-size:72px}.ar-hand3.wobble{animation:ar-wobble .28s ease-in-out infinite}.ar-hand3.win{animation:ar-pulse .5s ease;filter:drop-shadow(0 0 12px var(--ok))}.ar-hand3.tie{filter:grayscale(.3)}
+.ar-lball{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;background:#2a3157;border:3px solid var(--line);animation:ar-pop .4s cubic-bezier(.3,1.6,.5,1) both}.ar-lball.hit{background:#2f9e6d;border-color:var(--ok)}
+.ar-msbig{font-size:54px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--warn);animation:ar-pop .4s ease both}.ar-starsbig{font-size:34px;animation:ar-pop .4s ease both}
+.ar-result{margin-top:10px;border-radius:14px;padding:16px;border:2px solid var(--line);background:var(--panel2);text-align:center;animation:ar-in .4s ease both}.ar-result.win{border-color:var(--ok);background:rgba(62,207,142,.12)}.ar-result.lose{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.ar-rtext{font-size:18px;font-weight:600;white-space:pre-wrap}.ar-rline{font-size:22px;font-weight:800;margin-top:8px}.ar-result.win .ar-rline{color:var(--ok)}.ar-result.lose .ar-rline{color:var(--bad)}.ar-ractions{justify-content:center}
+.ar-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}.ar-confetti span{position:absolute;top:-40px;animation:ar-fall linear forwards}
+.ar-shake{animation:ar-shake .45s ease}.ar-shake-soft{animation:ar-shake-soft .35s ease}
+@keyframes ar-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ar-pop{0%{transform:scale(.4);opacity:.3}100%{transform:scale(1);opacity:1}}
+@keyframes ar-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ar-bob{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-3px) rotateY(180deg)}}
+@keyframes ar-flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes ar-flipcard{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+@keyframes ar-deal{from{opacity:0;transform:translate(60px,-40px) rotate(12deg)}to{opacity:1;transform:none}}
+@keyframes ar-spin{0%{transform:translateY(-8px);filter:blur(1px)}100%{transform:translateY(8px);filter:blur(1px)}}
+@keyframes ar-land{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes ar-roll{0%{transform:rotate(-10deg)}100%{transform:rotate(10deg)}}
+@keyframes ar-wobble{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes ar-draw{from{stroke-dashoffset:90;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes ar-dig{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
+@keyframes ar-boom{0%{transform:scale(1)}40%{transform:scale(1.5);background:#ff9d3b}100%{transform:scale(1)}}
+@keyframes ar-fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@keyframes ar-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+@keyframes ar-shake-soft{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.ar *,.ar-confetti *{animation:none!important;transition:none!important}}
+@media(max-width:560px){.ar-stage{padding:12px}.ar-q{font-size:19px}.ar-q.flag{font-size:64px}.ar-fx{gap:10px}}
+@media(max-width:640px){header{flex-wrap:wrap;gap:8px 10px;padding:10px 14px;position:static}header .sp{display:none}header nav.top{order:5;width:100%}#modes{margin-left:auto}#who{max-width:100%}#who .chip{max-width:100%;flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
 <header><div class="logo" id="site-brand">C.O.R.E. <b>Dashboard</b></div>
   <nav class="top" aria-label="Hauptmenü"><a href="befehle.html">📖 Befehle &amp; Dokumentation</a><a href="https://discord.gg/HRfPGDudmu" rel="noopener">💬 Support</a></nav>
-  <div class="sp"></div><div id="who"></div></header>
+  <div class="sp"></div><div id="modes"></div><div id="who"></div></header>
 <main id="app">
   <div class="intro">
     <h1>C.O.R.E. – dein Discord-Bot für alles</h1>
@@ -150,7 +228,7 @@ header nav.top a:hover{background:var(--panel2)}
 <div id="team-root"></div>
 <section class="consent-banner" id="consent-banner" role="dialog" aria-labelledby="consent-title" aria-describedby="consent-description" hidden>
   <h2 id="consent-title">Datenschutz-Einstellungen</h2>
-  <p id="consent-description">Wir laden keine Analyse- oder Werbedienste. Externe Discord-Profil- und Serverbilder bleiben zunächst blockiert. Die Anmeldung verbindet dich erst nach einem Klick mit Discord und dem C.O.R.E.-Backend.</p>
+  <p id="consent-description">Wir laden keine Analyse- oder Werbedienste. Externe Discord-Profil- und Serverbilder bleiben zunächst blockiert. Die Status-Badges von HafenBotHosting werden direkt geladen; dabei wird deine IP-Adresse an HafenBotHosting übermittelt. Die Anmeldung verbindet dich erst nach einem Klick mit Discord und dem C.O.R.E.-Backend.</p>
   <div class="consent-options" id="consent-options" hidden>
     <label><input id="consent-discord-images" type="checkbox"> Externe Discord-Bilder von cdn.discordapp.com laden</label>
     <p>Bei Aktivierung wird deine IP-Adresse beim Laden der Bilder an Discord übermittelt. Die Auswahl gilt nur für diese Browser-Sitzung.</p>
@@ -187,11 +265,13 @@ const DEFAULT_PUBLIC_CONFIG = {
   siteOnline: true, showBots: true, showFeatures: true,
   features: ["Tickets, Bewerbungen und Verifizierung", "Moderation und Sicherheitsfunktionen", "KI-Werkzeuge und Servervorlagen", "Hilfreiche Sprachkanal-Funktionen"], buttons: []
 };
-const BOT_ROWS = [
-  { id: "core", name: "C.O.R.E.", icon: "🛡️" },
-  { id: "beta", name: "C.O.R.E. Beta", icon: "🧪" },
-  { id: "test", name: "C.O.R.E. Test", icon: "🔧" },
-  { id: "backup", name: "C.O.R.E. Backup Bot", icon: "💾" }
+const HOSTED_BOTS = [
+  { name: "C.O.R.E. Server Vorlagen", key: "l8bqpresjhlz" },
+  { name: "C.O.R.E.", key: "yf3wt4jkwbai" },
+  { name: "Core KI Model", key: "ujnscjdcxyhj" },
+  { name: "Core Stimme", key: "zcbevdf34jfd" },
+  { name: "C.O.R.E. Backup", key: "uvoqh6vluuha" },
+  { name: "C.O.R.E. Tester", key: "85tghkdney0w" }
 ];
 const THEME_BACKGROUNDS = {
   midnight: "radial-gradient(ellipse at 18% 12%,rgba(52,211,235,.16),transparent 34%),radial-gradient(ellipse at 82% 24%,rgba(108,84,255,.18),transparent 38%),linear-gradient(135deg,#0b1020 0%,#11132a 52%,#07131d 100%)",
@@ -199,7 +279,7 @@ const THEME_BACKGROUNDS = {
   sunset: "radial-gradient(ellipse at 78% 12%,rgba(249,115,22,.20),transparent 42%),linear-gradient(135deg,#1d1020 0%,#24152b 55%,#101425 100%)",
   forest: "radial-gradient(ellipse at 20% 10%,rgba(34,197,94,.20),transparent 40%),linear-gradient(135deg,#091b18 0%,#12251e 55%,#07131d 100%)"
 };
-const S = { token: null, tokenExpiresAt: 0, user: null, guilds: [], gid: null, guild: null, tab: "overview", work: "", confirm: false, log: [], cfg: {}, clientId: CONFIG.CLIENT_ID, activity: null, templates: null, siteConfig: DEFAULT_PUBLIC_CONFIG, publicStatus: null, publicUpdatedAt: null, teamToken: null };
+const S = { token: null, tokenExpiresAt: 0, user: null, guilds: [], gid: null, guild: null, tab: "overview", view: null, work: "", confirm: false, log: [], cfg: {}, clientId: CONFIG.CLIENT_ID, activity: null, templates: null, siteConfig: DEFAULT_PUBLIC_CONFIG, teamToken: null };
 
 /* ---------- kleine Helfer ---------- */
 function h(tag, attrs, ...kids) {
@@ -302,7 +382,8 @@ function takeTokenFromHash() {
   return true;
 }
 function logout(expired) {
-  S.token = null; S.tokenExpiresAt = 0; S.user = null; S.gid = null; S.guild = null; S.guilds = [];
+  S.token = null; S.tokenExpiresAt = 0; S.user = null; S.gid = null; S.guild = null; S.guilds = []; S.view = null;
+  A.view = null; A.me = null; A.shown = null; A.picking = null;
   if (expired) toast("Anmeldung abgelaufen – bitte neu anmelden.", true);
   render();
 }
@@ -316,7 +397,8 @@ async function afterLogin() {
   S.user = me.user; S.clientId = S.clientId || me.client_id;
   const g = await api("/api/me/guilds");
   if (!g.ok) { toast(g.error || "Serverliste nicht ladbar", true); } else { S.guilds = g.guilds; S.clientId = S.clientId || g.client_id; }
-  if (S.activity && S.activity.guildId && S.guilds.some(x => x.id === S.activity.guildId && x.bot_present)) { await openGuild(S.activity.guildId); return; }
+  S.view = (IN_ACTIVITY || !S.guilds.some(x => x.bot_present)) ? "games" : "dash";
+  if (S.view === "dash" && S.activity && S.activity.guildId && S.guilds.some(x => x.id === S.activity.guildId && x.bot_present)) { await openGuild(S.activity.guildId); return; }
   render();
 }
 
@@ -956,62 +1038,25 @@ function applySiteConfig(config) {
   document.title = S.siteConfig.brandName + " Dashboard";
 }
 async function refreshPublicData() {
-  if (!API) {
-    S.publicStatus = null;
-    S.publicUpdatedAt = null;
-    return false;
-  }
-  const [configResult, statusResult] = await Promise.all([
-    backendRequest("/public/config"),
-    backendRequest("/public/status")
-  ]);
+  if (!API) return false;
+  const configResult = await backendRequest("/public/config");
   if (configResult.ok && configResult.config) applySiteConfig(configResult.config);
-  if (statusResult.ok && Array.isArray(statusResult.bots)) {
-    S.publicStatus = statusResult.bots;
-    S.publicUpdatedAt = statusResult.updated_at || null;
-  } else {
-    S.publicStatus = null;
-    S.publicUpdatedAt = null;
-  }
   if (!S.token) render();
-  return Boolean(statusResult.ok);
+  return Boolean(configResult.ok);
 }
-function statusCard(bot) {
-  const row = BOT_ROWS.find(item => item.id === bot.id) || { name: bot.name, icon: "🤖" };
-  const state = API ? (bot.state || "unknown") : "unknown";
-  const labels = { online: "ONLINE", offline: "OFFLINE", setup_needed: "Einrichtung offen", unknown: "Noch nicht verfügbar" };
-  let updated = "Noch keine Meldung";
-  if (bot.updated_at) {
-    const date = new Date(bot.updated_at);
-    if (!Number.isNaN(date.getTime())) updated = "Zuletzt gemeldet " + date.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-  } else if (state === "setup_needed") updated = "Heartbeat noch nicht eingerichtet";
-  return h("article", { class: "status-card", "data-state": state },
-    h("div", { class: "status-card-top" },
-      h("span", { class: "status-symbol", "aria-hidden": "true" }, row.icon),
-      h("span", { class: "status-pill" }, h("span", { class: "status-dot", "aria-hidden": "true" }), labels[state] || "Wird geprüft")),
-    h("h3", {}, row.name),
-    h("p", { class: "status-meta" }, updated));
+function hostedStatusCard(bot) {
+  const badgeUrl = "https://hafenbothosting.de/botstatus.php?k=" + encodeURIComponent(bot.key) + "&badge=1";
+  return h("article", { class: "host-status-card" },
+    h("h3", {}, bot.name),
+    h("div", { class: "host-status-badge" },
+      h("img", { src: badgeUrl, alt: "Live-Status bei HafenBotHosting", loading: "lazy", referrerpolicy: "no-referrer" })),
+    h("p", {}, "Live-Status von HafenBotHosting"));
 }
 function statusSection() {
-  const bots = S.publicStatus || [];
-  const byId = new Map(bots.map(bot => [bot.id, bot]));
-  const cards = BOT_ROWS.map(row => statusCard(byId.get(row.id) || { id: row.id, name: row.name, state: "unknown" }));
-  const updated = S.publicUpdatedAt ? new Date(S.publicUpdatedAt) : null;
-  const updateText = updated && !Number.isNaN(updated.getTime())
-    ? "Prüfzeit " + updated.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })
-    : (API ? "Warte auf Statusdaten" : "Status-Backend noch nicht verbunden");
   return h("section", { class: "home-section", id: "bot-status" },
     h("div", { class: "home-section-head" },
-      h("div", {}, h("h2", {}, "Bot-Status"), h("p", {}, "Vier Dienste, eine klare Übersicht.")),
-      h("div", {}, h("span", { class: "hint", id: "status-updated" }, updateText), " ",
-        h("button", { class: "status-refresh", type: "button", onclick: async event => {
-          const button = event.currentTarget;
-          button.disabled = true;
-          await refreshPublicData();
-          button.disabled = false;
-        } }, "Aktualisieren"))),
-    !API ? h("p", { class: "hint" }, "Die Live-Anzeige erscheint, sobald das HTTPS-Backend eingerichtet ist.") : null,
-    h("div", { class: "status-grid", "aria-live": "polite" }, cards));
+      h("div", {}, h("h2", {}, "Bot-Status"), h("p", {}, "Sechs Bots, Live-Status direkt von HafenBotHosting."))),
+    h("div", { class: "host-status-grid" }, HOSTED_BOTS.map(hostedStatusCard)));
 }
 function teamHeader(title, close) {
   return h("div", { class: "team-panel-head" },
@@ -1158,6 +1203,363 @@ function renderTeamEditor(panel, close, config) {
     h("p", { class: "hint" }, "Du kannst Texte, Farben, Hintergrund-Vorlage, Einladungslinks und sichtbare Bereiche bearbeiten. Hier wird kein beliebiger Code ausgeführt. Der Wartungsmodus blendet Inhalte aus, schaltet aber GitHub Pages selbst nicht ab."),
     form);
 }
+/* ===================== Spiele (Arcade) =====================
+   Alle Spiele aus /core-spiele auch auf der Webseite und als Discord-Aktivität. Alles Wichtige (Karten, Zufall, Lösungen, Zeit, Münzen) macht der Bot –
+   die Seite zeigt nur an und schickt Klicks. Münzen liegen auf dem Discord-Konto der angemeldeten Person (dieselbe Börse wie in Discord). */
+const A = { cat: "quiz", catalog: null, catErr: "", me: null, view: null, bet: 10, busy: false, picking: null, timer: null, loading: false, shown: null, sel: -1, token: 0, prevView: null, fxView: null };
+S.view = null;
+const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const sleep = ms => new Promise(r => setTimeout(r, REDUCED ? Math.min(ms, 40) : ms));
+const fmtN = n => Number(n || 0).toLocaleString("de-DE");
+const abtn = (label, fn, cls, attrs) => h("button", Object.assign({ type: "button", class: "btn " + (cls || ""), onclick: fn }, attrs || {}), label);
+const SVGNS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs, ...kids) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+  kids.flat().forEach(k => k && el.append(k));
+  return el;
+}
+const RPS_EMO = { schere: "✂️", stein: "🪨", papier: "📄" };
+const CAT_ORDER = ["quiz", "casino", "denk", "fun"];
+
+let flagFontOn = false;
+function ensureFlagFont() {   // Windows zeigt Flaggen-Emojis nur als Buchstaben – die kleine Schrift kommt (über den Bot, ohne Drittkontakt) erst beim ersten Flaggen-Quiz
+  if (flagFontOn) return; flagFontOn = true;
+  document.head.append(h("style", {}, '@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF;src:url("' + API + '/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2") format("woff2");font-display:swap}'));
+}
+
+/* ---------- Anfragen ---------- */
+async function arcCall(body) {
+  const r = await api("/api/arcade", { method: "POST", body });
+  if (!r.ok) { if (r.status !== 401) toast(r.error || "Das hat nicht geklappt.", true); return null; }
+  if (r.me) A.me = r.me; else if (r.coins != null) A.me = r;
+  return r;
+}
+async function arcLoad() {
+  if (A.loading || (A.catalog && A.me)) return;
+  A.loading = true;
+  const c = await api("/api/arcade/games", { noAuth: true });
+  if (c.ok) { A.catalog = c; A.catErr = ""; } else A.catErr = c.error || "Spiele konnten nicht geladen werden.";
+  const r = await arcCall({ op: "me" });
+  A.loading = false;
+  if (r) { A.shown = A.me.coins; if (A.me.active && !A.view) { const x = await arcCall({ op: "resume" }); if (x && x.view) A.view = x.view; } }
+  if (S.view === "games") renderArcade();
+}
+function renderArcade() { if (S.view === "games" && S.token) render(); }
+
+/* ---------- Kleine Effekte ---------- */
+function shake(el, soft) { if (!el || REDUCED) return; el.classList.remove("ar-shake", "ar-shake-soft"); void el.offsetWidth; el.classList.add(soft ? "ar-shake-soft" : "ar-shake"); }
+function confetti(list) {
+  if (REDUCED) return;
+  const layer = h("div", { class: "ar-confetti", "aria-hidden": "true" });
+  for (let i = 0; i < 26; i++) {
+    const s = h("span", { style: "left:" + Math.round(Math.random() * 100) + "%;animation-delay:" + (Math.random() * 0.5).toFixed(2) + "s;animation-duration:" + (1.4 + Math.random() * 1.2).toFixed(2) + "s;font-size:" + (16 + Math.round(Math.random() * 16)) + "px" }, list[i % list.length]);
+    layer.append(s);
+  }
+  document.body.append(layer); setTimeout(() => layer.remove(), 3200);
+}
+function countUp(el, from, to, ms) {
+  if (!el) return;
+  if (REDUCED || from === to) { el.textContent = fmtN(to); return; }
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / ms); el.textContent = fmtN(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1 && document.body.contains(el)) requestAnimationFrame(step); else el.textContent = fmtN(to); };
+  requestAnimationFrame(step);
+}
+function syncBalance(animate) {
+  const to = A.me ? A.me.coins : 0, el = document.getElementById("ar-bal");
+  if (animate && el) countUp(el, A.shown == null ? to : A.shown, to, 900); else if (el) el.textContent = fmtN(to);
+  A.shown = to;
+}
+
+/* ---------- Spielstart ---------- */
+function openGame(key) {
+  const g = A.catalog.games[key];
+  if (g.stake) { A.picking = key; renderArcade(); } else startGame(key, 0);
+}
+async function startGame(key, bet) {
+  if (A.busy) return; A.busy = true;
+  const r = await arcCall({ op: "start", game: key, bet });
+  A.busy = false; A.picking = null; A.sel = -1;
+  if (!r) { renderArcade(); return; }
+  if (key === "flaggen") ensureFlagFont();
+  A.prevView = null; A.view = r.view; A.shown = A.me.coins; renderArcade();
+}
+async function leaveGame() {
+  const v = A.view; clearTimeout(A.timer); A.view = null; A.picking = null; A.token++;
+  if (v && !v.over) await arcCall({ op: "leave", sid: v.sid });
+  A.shown = A.me ? A.me.coins : null; renderArcade();
+}
+async function doAct(action) {
+  const prev = A.view;
+  if (A.busy || !prev || prev.over) return;
+  A.busy = true; clearTimeout(A.timer);
+  const r = await arcCall({ op: "act", sid: prev.sid, action });
+  A.busy = false;
+  if (!r) { if (A.view === prev && prev.board && prev.board.type === "react") armReaction(prev); return; }
+  const v = r.view;
+  const ans = (v.fx || []).find(f => f.t === "answer");
+  if (ans) { await markAnswer(prev, ans); }
+  A.view = v; A.sel = -1; renderArcade();
+}
+async function markAnswer(prev, f) {
+  const box = document.querySelector(".ar-stage .ar-opts"); if (!box) return;
+  const btns = box.querySelectorAll("button");
+  if (btns[f.right]) btns[f.right].classList.add("good");
+  if (!f.ok && btns[f.picked]) btns[f.picked].classList.add("bad");
+  btns.forEach(b => { b.disabled = true; });
+  const st = document.querySelector(".ar-stage"); if (!f.ok) shake(st, true);
+  await sleep(f.ok ? 650 : 950);
+}
+
+/* ---------- Anzeige ---------- */
+function catOf(key) { return A.catalog.categories.find(c => c.games.includes(key)); }
+function betPicker(key) {
+  const g = A.catalog.games[key], coins = A.me ? A.me.coins : 0, fixed = g.stake === "ticket";
+  const opts = g.bets.map(b => abtn(fmtN(b) + " 🪙", () => { A.bet = b; startGame(key, b); }, "sec ar-bet" + (b > coins ? " off" : ""), { disabled: b > coins }));
+  return h("div", { class: "card ar-pick" }, h("h3", {}, g.name), h("p", { class: "d" }, g.desc),
+    h("div", { class: "hint" }, fixed ? "Los: 5 🪙 (fester Preis) · du hast " + fmtN(coins) + " 🪙" : "Wähle deinen Einsatz · du hast " + fmtN(coins) + " 🪙 · höchste Auszahlung " + fmtN(g.max_win) + " 🪙"),
+    h("div", { class: "row" }, opts, g.stake === "opt" ? abtn("Ohne Einsatz (nur Spaß)", () => startGame(key, 0), "sec") : null, abtn("Abbrechen", () => { A.picking = null; renderArcade(); }, "sec")));
+}
+function hubHeader() {
+  const m = A.me || {};
+  return h("div", { class: "bar ar-bar" },
+    h("div", { class: "ar-wallet", title: "Deine Münzen – dieselben wie in Discord" }, h("span", { class: "ar-coin-ico" }, "🪙"), h("b", { id: "ar-bal" }, fmtN(A.shown != null ? A.shown : m.coins)), " Münzen"),
+    m.boost > 1 ? h("span", { class: "pill ar-boost" }, "⚡ Coin-Booster ×" + m.boost + " (nur Gratis-Gewinne)") : null,
+    h("div", { style: "flex:1" }),
+    h("span", { class: "hint", title: "Gewinne aus Spielen ohne Einsatz – Casino mit Einsatz ist davon ausgenommen" }, "Gratis-Gewinne diese Stunde: noch " + fmtN(m.free_left) + " / " + fmtN(m.free_per_hour) + " 🪙"));
+}
+function pageArcade() {
+  if (!A.catalog && !A.loading && !A.catErr) arcLoad();
+  if (!A.catalog) return h("div", { class: "center" }, A.catErr ? h("div", {}, h("p", { class: "bad" }, A.catErr), abtn("Erneut versuchen", () => { A.catErr = ""; renderArcade(); }, "sec")) : "Spiele werden geladen …");
+  const root = h("div", { class: "ar" }, hubHeader());
+  if (A.view) { root.append(stageEl(A.view)); return root; }
+  if (A.picking) root.append(betPicker(A.picking));
+  root.append(h("div", { class: "ar-tabs", role: "tablist" }, CAT_ORDER.map(k => {
+    const c = A.catalog.categories.find(x => x.key === k); if (!c) return null;
+    return h("button", { type: "button", role: "tab", class: "ar-tab" + (A.cat === k ? " on" : ""), onclick: () => { A.cat = k; renderArcade(); } }, c.emoji + " " + c.name, h("span", { class: "n" }, String(c.games.length)));
+  })));
+  const cat = A.catalog.categories.find(x => x.key === A.cat) || A.catalog.categories[0];
+  root.append(h("div", { class: "ar-games" }, cat.games.map(key => {
+    const g = A.catalog.games[key], parts = g.name.split(" "), emo = parts.shift(), name = parts.join(" ");
+    const badge = g.stake === "bet" ? "Einsatz 5–50 🪙" : g.stake === "opt" ? "Einsatz optional" : g.stake === "ticket" ? "Los 5 🪙" : "Gratis";
+    return h("button", { type: "button", class: "ar-game", onclick: () => openGame(key) },
+      h("span", { class: "emo", "aria-hidden": "true" }, emo), h("b", {}, name), h("span", { class: "dsc" }, g.desc), h("span", { class: "pill" + (g.stake ? " stk" : "") }, badge));
+  })));
+  const rec = (A.me && A.me.recent) || [];
+  if (rec.length) root.append(h("div", { class: "card ar-recent" }, h("h3", {}, "Zuletzt gespielt"), h("table", {}, rec.map(r => {
+    const g = A.catalog.games[r.game], net = r.payout - r.bet;
+    return h("tr", {}, h("td", {}, g ? g.name : r.game), h("td", {}, r.bet ? "Einsatz " + r.bet + " 🪙" : "Gratis"), h("td", { class: net > 0 ? "ok" : net < 0 ? "bad" : "" }, (net > 0 ? "+" : net < 0 ? "−" : "±") + fmtN(Math.abs(net)) + " 🪙"));
+  }))));
+  root.append(h("p", { class: "hint ar-foot" }, "Dein Münzguthaben ist dasselbe wie in Discord. Belohnungen ohne Einsatz: höchstens " + A.catalog.reward_cap + " 🪙 pro Runde und " + A.catalog.free_per_hour + " 🪙 pro Stunde; Casino-Einsätze: " + A.catalog.bets.join(" / ") + " 🪙."));
+  return root;
+}
+
+/* ---------- Spielfeld ---------- */
+function stageEl(v) {
+  const st = h("section", { class: "card ar-stage g-" + v.game, "aria-label": v.title });
+  st.append(h("div", { class: "ar-top" }, abtn("← Spiele", leaveGame, "sec sm"), h("b", { class: "ar-title" }, v.title),
+    v.bet ? h("span", { class: "pill stk" }, "Einsatz " + fmtN(v.bet) + " 🪙") : null, v.pot != null && !v.over && v.bet ? h("span", { class: "pill" }, "jetzt " + fmtN(v.pot) + " 🪙") : null,
+    v.pot != null && !v.over && !v.bet && v.game === "minesweeper" ? h("span", { class: "pill" }, "jetzt " + fmtN(v.pot) + " 🪙") : null));
+  if (v.progress) st.append(h("div", { class: "ar-dots", "aria-label": "Frage " + v.progress[0] + " von " + v.progress[1] }, Array.from({ length: v.progress[1] }, (_, i) => h("i", { class: i + 1 < v.progress[0] || (v.over && i + 1 <= v.progress[0]) ? "done" : i + 1 === v.progress[0] ? "now" : "" }))));
+  if (v.q) st.append(h("div", { class: "ar-q" + (v.board && v.board.type === "flag" ? " flag" : "") + (v.q.length <= 8 ? " big" : "") }, md(v.q)));
+  if (v.head) st.append(h("div", { class: "ar-head" }, v.head));
+  const body = h("div", { class: "ar-body" }); st.append(body);
+  const b = v.board || {}, prev = A.prevView;
+  if (b.type === "wordle") body.append(wordleEl(b, prev));
+  else if (b.type === "hang") body.append(hangEl(b));
+  else if (b.type === "bj") body.append(bjEl(b, prev));
+  else if (b.type === "reels") body.append(h("div", { class: "ar-reels" }, b.reels.map(s => h("div", { class: "ar-reel" }, s))));
+  else if (b.type === "card") body.append(h("div", { class: "ar-cardrow" }, b.prev ? h("div", { class: "ar-pcard small" }, b.prev) : null, h("div", { class: "ar-pcard flip" }, b.card)));
+  else if (b.type === "jackpot") body.append(h("div", { class: "ar-names" }, b.names.map(n => h("div", { class: "ar-name" }, n))));
+  else if (b.type === "react") body.append(null);
+  if (v.options && v.options.length) body.append(h("div", { class: "ar-opts" + (v.options.length === 2 || v.options.length > 4 ? " two" : "") }, v.options.map(o =>
+    h("button", { type: "button", class: "ar-opt " + (o.kind || ""), disabled: v.over, onclick: () => doAct({ a: "opt", v: o.id }) }, o.emoji ? h("span", { class: "e" }, o.emoji) : null, o.label))));
+  if (v.grid) body.append(gridEl(v));
+  if (v.input && !v.over) body.append(inputEl(v));
+  if (v.actions && v.actions.length && !v.over) body.append(h("div", { class: "ar-acts" }, v.actions.map(a =>
+    h("button", { type: "button", class: "btn ar-act " + (a.style || "sec") + (a.big ? " big" : ""), onclick: () => doAct({ a: a.id }) }, a.emoji ? a.emoji + " " : "", a.label))));
+  if (v.over) st.append(h("div", { class: "ar-result-slot" }));
+  return st;
+}
+function gridEl(v) {
+  const g = v.grid, prev = A.prevView && A.prevView.game === v.game ? A.prevView : null;
+  const el = h("div", { class: "ar-grid" + (g.column ? " col" : "") + (g.block ? " blocks" : ""), style: "--cols:" + g.cols });
+  g.cells.forEach((c, i) => {
+    const old = prev && prev.grid && prev.grid.cells[i], changed = old && (old.t !== c.t || old.c !== c.c);
+    const num = /^[1-8]$/.test(c.t) && v.game === "minesweeper" ? " n" + c.t : "";
+    const cell = h("button", { type: "button", "data-i": i, class: "ar-cell c-" + c.c + num + (changed ? " pop" : "") + (A.sel === i ? " sel2" : ""), disabled: v.over || !g.tap || (g.pad && c.c === "fixed"),
+      onclick: () => { if (g.pad) { A.sel = i; renderArcade(); } else doAct({ a: "cell", i }); } }, c.t);
+    if (g.column) {
+      cell.addEventListener("mouseenter", () => el.querySelectorAll(".ar-cell").forEach((x, k) => x.classList.toggle("colhi", k % g.cols === i % g.cols)));
+      cell.addEventListener("mouseleave", () => el.querySelectorAll(".colhi").forEach(x => x.classList.remove("colhi")));
+    }
+    el.append(cell);
+  });
+  const box = h("div", {}, el);
+  if (g.pad && !v.over) box.append(h("div", { class: "ar-pad" }, g.pad.map(n => abtn(String(n), () => { if (A.sel < 0) return toast("Wähle zuerst ein leeres Feld.", true); doAct({ a: "put", i: A.sel, v: n }); }, "sec"))));
+  return box;
+}
+function inputEl(v) {
+  const inp = v.input, fields = inp.fields, els = {};
+  const go = () => {
+    const vals = {}; for (const f of fields) vals[f.id] = els[f.id].value;
+    if (fields.every(f => !String(vals[f.id] || "").trim())) { toast("Bitte etwas eintippen.", true); return; }
+    doAct({ a: "text", v: vals[fields[0].id], vals });
+  };
+  const rows = fields.map((f, k) => {
+    const el = h("input", { type: "text", maxlength: f.maxlen || 40, autocomplete: "off", spellcheck: "false", inputmode: f.numeric ? "numeric" : null, placeholder: f.label, "aria-label": f.label,
+      onkeydown: e => { if (e.key === "Enter") go(); } });
+    els[f.id] = el; return h("div", { class: "ar-field" }, fields.length > 1 ? h("label", { class: "f" }, f.label) : null, el);
+  });
+  setTimeout(() => { const first = els[fields[0].id]; if (first && document.body.contains(first)) first.focus(); }, 30);
+  return h("div", { class: "ar-input" }, rows, abtn(inp.button || "Senden", go, ""));
+}
+function wordleEl(b, prev) {
+  const old = prev && prev.game === "wordle" && prev.board ? prev.board.rows.length : 0;
+  const el = h("div", { class: "ar-wordle" });
+  for (let r = 0; r < b.max; r++) {
+    const row = b.rows[r], fresh = row && r >= old;
+    el.append(h("div", { class: "ar-wrow" }, Array.from({ length: 5 }, (_, c) =>
+      h("div", { class: "ar-tile" + (row ? " s-" + row.s[c] : "") + (fresh ? " flip" : ""), style: fresh ? "animation-delay:" + (c * 0.12) + "s" : null }, row ? row.g[c] : ""))));
+  }
+  return el;
+}
+function hangEl(b) {
+  const w = b.wrong, on = n => w >= n ? "show" : "hide";
+  const svg = svgEl("svg", { viewBox: "0 0 120 140", class: "ar-hang", role: "img", "aria-label": "Galgenmännchen, " + w + " von 6 Fehlern" },
+    svgEl("path", { d: "M10 130 H90 M30 130 V10 H80 V28", class: "gal" }),
+    svgEl("circle", { cx: 80, cy: 40, r: 12, class: on(1) }), svgEl("path", { d: "M80 52 V90", class: on(2) }),
+    svgEl("path", { d: "M80 62 L64 78", class: on(3) }), svgEl("path", { d: "M80 62 L96 78", class: on(4) }),
+    svgEl("path", { d: "M80 90 L66 114", class: on(5) }), svgEl("path", { d: "M80 90 L94 114", class: on(6) }));
+  return h("div", { class: "ar-hangwrap" }, svg, h("div", { class: "ar-used" }, b.used.length ? "Benutzt: " + b.used.map(x => x.toUpperCase()).join(" ") : "Noch kein Buchstabe geraten"));
+}
+function bjEl(b, prev) {
+  const pc = prev && prev.game === "blackjack" && prev.board ? prev.board.player.length : 0;
+  const card = (c, fresh) => h("div", { class: "ar-pcard" + (c === "?" ? " back" : "") + (fresh ? " deal" : "") }, c === "?" ? "" : c);
+  return h("div", { class: "ar-bj" },
+    h("div", { class: "ar-hand" }, h("span", { class: "hl" }, "Dealer" + (b.dv != null ? " · " + b.dv : "")), h("div", { class: "cs" }, b.dealer.map(c => card(c, false)))),
+    h("div", { class: "ar-hand" }, h("span", { class: "hl" }, "Du · " + b.pv), h("div", { class: "cs" }, b.player.map((c, i) => card(c, i >= pc && pc > 0)))));
+}
+
+/* ---------- Nach dem Zeichnen: Animationen, Ergebnis, Wartezeit ---------- */
+function arcadeAfterRender() {   // wird am Ende von render() aufgerufen
+  if (S.view !== "games" || !S.token || !A.view) { clearTimeout(A.timer); return; }
+  afterDraw();
+}
+async function afterDraw() {
+  const v = A.view, st = document.querySelector(".ar-stage"); if (!v || !st) return;
+  const first = A.fxView !== v; A.fxView = v; const my = ++A.token;
+  clearTimeout(A.timer);
+  if (v.board && v.board.type === "react" && !v.over) armReaction(v);
+  if (first) await runFx(st, v);
+  if (my !== A.token || A.view !== v) return;   // inzwischen neu gezeichnet: der neuere Aufruf zeigt das Ergebnis
+  A.prevView = v;
+  if (v.over) showResult(st, v);
+}
+function armReaction(v) {
+  const btn = document.querySelector(".ar-stage .ar-act");
+  if (btn) { btn.classList.toggle("go", v.board.state === "go"); btn.classList.toggle("wait", v.board.state !== "go"); }
+  if (v.board.state === "wait") A.timer = setTimeout(() => doAct({ a: "poll" }), v.board.delay_ms + 60);
+}
+function fxBox(st, cls) {
+  let box = st.querySelector(".ar-fx"); if (box) box.remove();
+  box = h("div", { class: "ar-fx " + (cls || "") }); const body = st.querySelector(".ar-body"); body.prepend(box); return box;
+}
+async function runFx(st, v) {
+  for (const f of v.fx || []) {
+    if (f.t === "coin") await fxCoin(st, f);
+    else if (f.t === "wheel") await fxWheel(st, f);
+    else if (f.t === "reels") await fxReels(st, f);
+    else if (f.t === "dice") await fxDice(st, f);
+    else if (f.t === "rps") await fxRps(st, f);
+    else if (f.t === "draw") await fxDraw(st, f);
+    else if (f.t === "jackpot") await fxJackpot(st, f);
+    else if (f.t === "dig") await fxDig(st, f);
+    else if (f.t === "reveal") await fxReveal(st, f);
+    else if (f.t === "boom") { shake(st); const c = st.querySelector(".ar-cell.c-mine"); if (c) c.classList.add("boom"); await sleep(350); }
+    else if (f.t === "miss" || f.t === "early") shake(st, f.t === "miss");
+    else if (f.t === "ms") { const n = fxBox(st, "ms"); n.append(h("div", { class: "ar-msbig" }, f.ms + " ms")); await sleep(300); }
+    else if (f.t === "fire") confetti(["🔥", "✨"]);
+    else if (f.t === "stars") { const n = fxBox(st, "stars"); n.append(h("div", { class: "ar-starsbig" }, "⭐".repeat(Math.max(1, Math.round(f.n / 2))) + "  " + f.n + "/10")); await sleep(250); }
+    else if (f.t === "score") await sleep(150);
+  }
+}
+async function fxCoin(st, f) {
+  const box = fxBox(st, "coin"), face = h("div", { class: "ar-coin3d" }, h("div", { class: "side a" }, "🪙"), h("div", { class: "side b" }, "🔢"));
+  box.append(face); await sleep(30);
+  face.style.transform = "rotateY(" + (1800 + (f.result === 0 ? 0 : 180)) + "deg)";
+  await sleep(1500);
+}
+async function fxWheel(st, f) {
+  const box = fxBox(st, "wheel"), ball = h("div", { class: "ar-ball" }, "·"); box.append(ball);
+  let d = 45; const col = n => n === 0 ? "grün" : [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36].includes(n) ? "rot" : "schwarz";
+  for (let i = 0; i < 18; i++) { const n = Math.floor(Math.random() * 37); ball.textContent = n; ball.className = "ar-ball " + col(n); await sleep(d); d += 14; }
+  ball.textContent = f.n; ball.className = "ar-ball land " + f.color; await sleep(450);
+}
+async function fxReels(st, f) {
+  const reels = Array.from(st.querySelectorAll(".ar-reel")), pool = ["🍒", "🍋", "🍇", "🔔", "7️⃣", "💎"];
+  reels.forEach(r => r.classList.add("spin"));
+  const timers = reels.map(r => setInterval(() => { r.textContent = pool[Math.floor(Math.random() * pool.length)]; }, 70));
+  for (let i = 0; i < reels.length; i++) { await sleep(i === 0 ? 800 : 450); clearInterval(timers[i]); reels[i].textContent = f.reels[i]; reels[i].classList.remove("spin"); reels[i].classList.add("land"); }
+  await sleep(250);
+}
+async function fxDice(st, f) {
+  const box = fxBox(st, "dice"), a = h("div", { class: "ar-die" }, "?"), b = h("div", { class: "ar-die" }, "?");
+  box.append(h("div", { class: "who" }, "Du", a), h("div", { class: "vs" }, "gegen"), h("div", { class: "who" }, "C.O.R.E.", b));
+  for (let i = 0; i < 12; i++) { a.textContent = 1 + Math.floor(Math.random() * 100); b.textContent = 1 + Math.floor(Math.random() * 100); a.classList.add("roll"); b.classList.add("roll"); await sleep(70); }
+  a.classList.remove("roll"); b.classList.remove("roll"); a.textContent = f.you; b.textContent = f.bot; (f.you > f.bot ? a : b).classList.add("win"); await sleep(400);
+}
+async function fxRps(st, f) {
+  const box = fxBox(st, "rps"), a = h("div", { class: "ar-hand3" }, "✊"), b = h("div", { class: "ar-hand3" }, "✊");
+  box.append(a, h("div", { class: "vs" }, "gegen"), b); a.classList.add("wobble"); b.classList.add("wobble"); await sleep(850);
+  a.classList.remove("wobble"); b.classList.remove("wobble"); a.textContent = RPS_EMO[f.you]; b.textContent = RPS_EMO[f.bot]; (f.r === 1 ? a : f.r === -1 ? b : a).classList.add(f.r === 0 ? "tie" : "win"); await sleep(350);
+}
+async function fxDraw(st, f) {
+  const box = fxBox(st, "draw"); const mine = new Set(f.mine);
+  for (const n of f.numbers) { const ball = h("div", { class: "ar-lball" + (mine.has(n) ? " hit" : "") }, n); box.append(ball); await sleep(450); }
+}
+async function fxJackpot(st, f) {
+  const names = Array.from(st.querySelectorAll(".ar-name")); let i = 0, d = 60;
+  for (let k = 0; k < 20 + f.winner; k++) { names.forEach((n, j) => n.classList.toggle("hl", j === i % names.length)); i++; await sleep(d); d += 14; }
+  names.forEach((n, j) => n.classList.toggle("hl", j === f.winner)); names[f.winner].classList.add("won"); await sleep(400);
+}
+async function fxDig(st, f) {
+  const cell = st.querySelector('.ar-cell[data-i="' + f.i + '"]'); if (!cell) return;
+  const fin = cell.textContent; cell.textContent = "⛏️"; cell.classList.add("dig"); await sleep(750); cell.classList.remove("dig"); cell.textContent = fin;
+}
+async function fxReveal(st, f) {
+  const box = fxBox(st, "reveal"), el = h("div", { class: "ar-msbig" }, "0"); box.append(el);
+  await new Promise(res => { const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(f.value * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); else res(); }; REDUCED ? res() : requestAnimationFrame(step); });
+  el.textContent = f.value;
+}
+function showResult(st, v) {
+  const r = v.result, slot = st.querySelector(".ar-result-slot"); if (!r || !slot) return;
+  const net = r.net, cls = net > 0 || (!v.bet && r.payout > 0) ? "win" : net < 0 ? "lose" : "even";
+  const line = v.bet ? "Einsatz " + fmtN(r.bet) + " 🪙 → Auszahlung " + fmtN(r.payout) + " 🪙 (" + (net > 0 ? "+" : net < 0 ? "−" : "±") + fmtN(Math.abs(net)) + ")" : (r.payout > 0 ? "+" + fmtN(r.payout) + " 🪙" : "Diesmal keine Münzen");
+  const notes = [];
+  if (r.boost > 1 && r.payout) notes.push("⚡ Coin-Booster ×" + r.boost + " eingerechnet");
+  if (r.limited) notes.push("Stundenlimit für Gratis-Gewinne erreicht – dein Gewinn wurde gekürzt.");
+  slot.replaceChildren(h("div", { class: "ar-result " + cls, role: "status" }, h("div", { class: "ar-rtext" }, md(r.text)), h("div", { class: "ar-rline" }, line), notes.map(n => h("div", { class: "hint" }, n)),
+    h("div", { class: "row ar-ractions" }, abtn("🔁 Nochmal spielen", () => { A.picking = null; startGame(v.again.game, v.again.bet); }, ""), abtn("🎮 Anderes Spiel", () => { A.view = null; A.shown = A.me.coins; renderArcade(); }, "sec"))));
+  slot.scrollIntoView && slot.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+  syncBalance(true);
+  if (cls === "win") { confetti(["🪙", "✨", "🎉"]); st.classList.add("ar-win"); } else if (cls === "lose") shake(st, true);
+}
+
+/* ---------- Anmeldung & Menü ---------- */
+function renderModes() {
+  const box = document.getElementById("modes"); if (!box) return;
+  if (!S.token || !S.user) { box.replaceChildren(); return; }
+  const canDash = S.guilds && S.guilds.some(g => g.bot_present);
+  const items = [h("button", { type: "button", class: "mode" + (S.view === "games" ? " on" : ""), onclick: () => { S.view = "games"; render(); } }, "🎮 Spiele")];
+  if (canDash) items.push(h("button", { type: "button", class: "mode" + (S.view !== "games" ? " on" : ""), onclick: () => { S.view = "dash"; render(); } }, "🛠️ Dashboard"));
+  box.replaceChildren(...items);
+}
+function arcadeTeaser() {
+  return h("div", { class: "ar-teaser" }, h("p", { class: "big" }, "🎮 Spiele"),
+    h("p", { class: "hint" }, "42 Browser-Spiele aus Quiz, Casino, Denkspielen und Spaß – mit Animationen. Melde dich mit Discord an: deine Münzen sind dieselben wie im Bot, Gewinne und Verluste werden auf deinem Konto gespeichert. Die Spiele funktionieren auch als Discord-Aktivität."));
+}
+
 async function openGuild(id) {
   S.gid = id; S.guild = null; S.templates = null; S.extra = null; S.stale = false; render();
   const r = await api("/api/guilds/" + id);
@@ -1190,6 +1592,7 @@ function pageLogin() {
       config.showFeatures ? h("section", { class: "home-section" },
         h("div", { class: "home-section-head" }, h("div", {}, h("h2", {}, "Was C.O.R.E. mitbringt"), h("p", {}, "Werkzeuge für den Alltag deiner Community."))),
         h("div", { class: "feature-grid" }, featureCards)) : null),
+    arcadeTeaser(),
     h("section", { class: "card center login-panel" },
       h("div", { class: "login-mark", "aria-hidden": "true" }, "✦"),
       h("p", { class: "big" }, "C.O.R.E. Dashboard"),
@@ -1226,17 +1629,17 @@ function render(custom) {
   const app = document.getElementById("app"), who = document.getElementById("who");
   who.replaceChildren(S.user ? h("div", { class: "chip" }, S.user.avatar ? discordImage("https://cdn.discordapp.com/avatars/" + S.user.id + "/" + S.user.avatar + ".png?size=64", "", S.user.username || "?", true) : null, S.user.username, " ", IN_ACTIVITY ? null : btn("Abmelden", () => logout(false), "sec sm")) : "");
   if (custom && custom.nodeType) { app.replaceChildren(custom); return; }
-  app.replaceChildren(typeof custom === "string" ? h("div", { class: "center" }, custom) : (!S.token ? pageLogin() : (S.gid ? pageGuild() : pageGuilds())));
-  renderLog();
+  app.replaceChildren(typeof custom === "string" ? h("div", { class: "center" }, custom) : (!S.token ? pageLogin() : (S.view === "games" ? pageArcade() : (S.gid ? pageGuild() : pageGuilds()))));
+  renderLog(); renderModes(); arcadeAfterRender();
 }
-function initializeConsent() {   // Datenschutz-Banner: Bilder von Discord bleiben blockiert, bis man zustimmt (gilt nur für diese Sitzung)
+function initializeConsent() {   // Optionale Bilder werden erst nach Zustimmung geladen (gilt nur für diese Sitzung)
   const banner = document.getElementById("consent-banner");
   const options = document.getElementById("consent-options");
   const checkbox = document.getElementById("consent-discord-images");
   const saveButton = document.getElementById("consent-save");
-  const saveChoice = allowImages => {
+  const saveChoice = allowDiscordImages => {
     ssSet("core-consent-choice", "saved");
-    ssSet("core-consent-discord-images", allowImages ? "yes" : "no");
+    ssSet("core-consent-discord-images", allowDiscordImages ? "yes" : "no");
     banner.hidden = true;
     render();
   };
