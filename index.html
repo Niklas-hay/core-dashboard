@@ -207,6 +207,7 @@ header nav.top a:hover{background:var(--panel2)}
     <h1>C.O.R.E. – dein Discord-Bot für alles</h1>
     <p>C.O.R.E. ist ein deutscher Discord-Bot, der über <b>einen einzigen Befehl</b> bedient wird: <code>/core</code>. Moderation, Tickets, Verifizierung, Willkommensnachrichten, Level &amp; Münzen, Spiele, Sprachkanal-Funktionen und „Als Bot schreiben“ – ohne dutzende Slash-Befehle. Gespräche werden nicht gespeichert.</p>
     <p>Alle Befehle findest du unter <a href="befehle.html">Befehle &amp; Dokumentation</a>. Zum Verwalten deines Servers meldest du dich mit Discord an – das Dashboard lädt, sobald JavaScript aktiv ist.</p>
+    <p><a class="btn sec" href="befehle.html">📖 Alle Befehle &amp; Dokumentation</a></p>
     <noscript><p>Für das Dashboard wird JavaScript benötigt. Die <a href="befehle.html">Befehlsliste</a>, <a href="impressum.html">Impressum</a> und <a href="privacy.html">Datenschutzerklärung</a> funktionieren auch ohne.</p></noscript>
   </div>
 </main>
@@ -1591,7 +1592,7 @@ function pageLogin() {
           let url = "";
           try { const parsed = new URL(button.url); if (parsed.protocol === "https:") url = parsed.href; } catch (_) {}
           return url ? h("a", { class: button.primary ? "btn" : "btn sec", href: url, target: "_blank", rel: "noopener noreferrer" }, button.label) : null;
-        }))),
+        }), h("a", { class: "btn sec", href: pageUrl("befehle.html") }, "📖 Alle Befehle & Dokumentation"))),
       config.showBots ? statusSection() : null,
       !maintenanceMode && config.showFeatures ? h("section", { class: "home-section" },
         h("div", { class: "home-section-head" }, h("div", {}, h("h2", {}, "Was C.O.R.E. mitbringt"), h("p", {}, "Werkzeuge für den Alltag deiner Community."))),
