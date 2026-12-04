@@ -200,7 +200,7 @@ header nav.top a:hover{background:var(--panel2)}
 </head>
 <body>
 <header><div class="logo" id="site-brand">C.O.R.E. <b>Dashboard</b></div>
-  <nav class="top" aria-label="Hauptmenü"><a href="befehle.html">📖 Befehle &amp; Dokumentation</a><a href="https://discord.gg/HRfPGDudmu" rel="noopener">💬 Support</a></nav>
+  <nav class="top" aria-label="Hauptmenü"><a href="befehle.html">📖 Befehle &amp; Dokumentation</a><a href="video.html">🎥 Video</a><a href="https://discord.gg/HRfPGDudmu" rel="noopener">💬 Support</a></nav>
   <div class="sp"></div><div id="modes"></div><div id="who"></div></header>
 <main id="app">
   <div class="intro">
@@ -215,10 +215,12 @@ header nav.top a:hover{background:var(--panel2)}
     <strong>C.O.R.E. · Rechtliches &amp; Support</strong>
     <nav class="footer-links" aria-label="Dokumentation, rechtliche Hinweise und Support">
       <a href="befehle.html">Befehle &amp; Dokumentation</a>
+      <a href="video.html">🎥 Video</a>
       <a href="impressum.html">Impressum</a>
       <a href="privacy.html">Datenschutz</a>
       <a href="terms.html">Nutzungsbedingungen</a>
       <a href="https://discord.gg/HRfPGDudmu" target="_blank" rel="noopener noreferrer">Support-Discord ↗</a>
+      <a href="https://hafenbothosting.de/" target="_blank" rel="noopener noreferrer">HafenBotHosting ↗</a>
       <button type="button" id="open-consent">Datenschutz-Einstellungen</button>
       <button type="button" id="open-team-panel">🔒 TEAM</button>
     </nav>
@@ -1576,24 +1578,26 @@ function pageLogin() {
     h("article", { class: "feature-card" },
       h("strong", {}, ["🧩", "🛡️", "✨", "🎙️", "⚙️", "📚"][index % 6] + " " + feature),
       h("span", {}, "Ein Baustein der C.O.R.E.-Werkzeuge für deinen Discord-Server.")));
+  const maintenanceMode = !config.siteOnline;
   return h("div", { class: "stack" },
     h("div", { class: "public-home" },
-      !config.siteOnline ? h("div", { class: "maintenance-note", role: "status" }, "Die Website befindet sich gerade im Wartungsmodus. Die Statusübersicht bleibt verfügbar.") : null,
-      h("section", { class: "home-hero" },
+      maintenanceMode
+        ? h("div", { class: "maintenance-note", role: "status" }, "Die Website befindet sich gerade im Wartungsmodus. Die Statusübersicht bleibt verfügbar.")
+        : h("section", { class: "home-hero" },
         h("span", { class: "home-kicker" }, "🤖 Discord · Community-Werkzeuge"),
         h("h1", {}, config.headline),
         h("p", {}, config.description),
-        config.siteOnline ? h("div", { class: "home-actions" }, buttons.map(button => {
+        h("div", { class: "home-actions" }, buttons.map(button => {
           let url = "";
           try { const parsed = new URL(button.url); if (parsed.protocol === "https:") url = parsed.href; } catch (_) {}
           return url ? h("a", { class: button.primary ? "btn" : "btn sec", href: url, target: "_blank", rel: "noopener noreferrer" }, button.label) : null;
-        })) : null),
+        }))),
       config.showBots ? statusSection() : null,
-      config.showFeatures ? h("section", { class: "home-section" },
+      !maintenanceMode && config.showFeatures ? h("section", { class: "home-section" },
         h("div", { class: "home-section-head" }, h("div", {}, h("h2", {}, "Was C.O.R.E. mitbringt"), h("p", {}, "Werkzeuge für den Alltag deiner Community."))),
         h("div", { class: "feature-grid" }, featureCards)) : null),
-    arcadeTeaser(),
-    h("section", { class: "card center login-panel" },
+    maintenanceMode ? null : arcadeTeaser(),
+    maintenanceMode ? null : h("section", { class: "card center login-panel" },
       h("div", { class: "login-mark", "aria-hidden": "true" }, "✦"),
       h("p", { class: "big" }, "C.O.R.E. Dashboard"),
       h("p", { class: "hint" }, "Melde dich mit Discord an, um Servereinstellungen, neue Module und Werkzeuge zu verwalten."),

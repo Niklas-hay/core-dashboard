@@ -9,6 +9,14 @@
     ["C.O.R.E. ist ein deutscher Discord-Bot. Statt vieler Slash-Befehle gibt es", "C.O.R.E. is a German-language Discord bot. Instead of many slash commands, there is", "C.O.R.E. est un bot Discord en allemand. Au lieu de nombreuses commandes slash, il n'y en a qu'une :", "C.O.R.E. 是一款德语 Discord 机器人。无需记住许多斜杠命令，只需使用"],
     ["Startseite & Dashboard", "Home & dashboard", "Accueil et tableau de bord", "首页与控制面板"],
     ["Befehle & Dokumentation", "Commands & documentation", "Commandes et documentation", "命令与文档"],
+    ["🎥 Video", "🎥 Video", "🎥 Vidéo", "🎥 视频"],
+    ["Video – C.O.R.E. Dashboard", "Video – C.O.R.E. Dashboard", "Vidéo – Tableau de bord C.O.R.E.", "视频 – C.O.R.E. 控制面板"],
+    ["C.O.R.E. Vorstellungsvideo", "C.O.R.E. introduction video", "Vidéo de présentation de C.O.R.E.", "C.O.R.E. 介绍视频"],
+    ["Sieh dir hier die Vorstellung von C.O.R.E. an.", "Watch the C.O.R.E. introduction video here.", "Regardez ici la vidéo de présentation de C.O.R.E.", "在此观看 C.O.R.E. 介绍视频。"],
+    ["C.O.R.E. – Vorstellung", "C.O.R.E. – Introduction", "C.O.R.E. – Présentation", "C.O.R.E. – 介绍"],
+    ["Wenn das Video nicht direkt abgespielt wird, kannst du es hier öffnen.", "If playback does not start, open the video {{0}}.", "Si la lecture ne démarre pas, ouvrez la vidéo {{0}}.", "如果视频无法播放，请点击{{0}}。"],
+    ["hier", "here", "ici", "此处"],
+    ["HafenBotHosting ↗", "HafenBotHosting ↗", "HafenBotHosting ↗", "HafenBotHosting ↗"],
     ["Befehle", "Commands", "Commandes", "命令"],
     ["Impressum", "Legal notice", "Mentions légales", "法律声明"],
     ["Datenschutz", "Privacy", "Confidentialité", "隐私"],
@@ -347,9 +355,18 @@
     translations.zh[row[0]] = row[3];
   });
   const titles = {
-    en: { "C.O.R.E. – Discord-Bot für Moderation, Tickets & Spiele": "C.O.R.E. – Discord bot for moderation, tickets & games" },
-    fr: { "C.O.R.E. – Discord-Bot für Moderation, Tickets & Spiele": "C.O.R.E. – Bot Discord pour la modération, les tickets et les jeux" },
-    zh: { "C.O.R.E. – Discord-Bot für Moderation, Tickets & Spiele": "C.O.R.E. – Discord 机器人：管理、工单与游戏" }
+    en: {
+      "C.O.R.E. – Discord-Bot für Moderation, Tickets & Spiele": "C.O.R.E. – Discord bot for moderation, tickets & games",
+      "Video – C.O.R.E. Dashboard": "Video – C.O.R.E. Dashboard"
+    },
+    fr: {
+      "C.O.R.E. – Discord-Bot für Moderation, Tickets & Spiele": "C.O.R.E. – Bot Discord pour la modération, les tickets et les jeux",
+      "Video – C.O.R.E. Dashboard": "Vidéo – Tableau de bord C.O.R.E."
+    },
+    zh: {
+      "C.O.R.E. – Discord-Bot für Moderation, Tickets & Spiele": "C.O.R.E. – Discord 机器人：管理、工单与游戏",
+      "Video – C.O.R.E. Dashboard": "视频 – C.O.R.E. 控制面板"
+    }
   };
   const langNames = { de: "Deutsch", en: "English", fr: "Français", zh: "中文" };
   const langTags = { de: "de", en: "en", fr: "fr", zh: "zh-CN" };
