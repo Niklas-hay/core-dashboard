@@ -122,7 +122,8 @@ header nav.top a:hover{background:var(--panel2)}
 #modes .mode:hover{background:var(--panel2)}#modes .mode.on{background:var(--acc);border-color:var(--acc2)}
 .ar{display:flex;flex-direction:column;gap:14px}.ar-teaser{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);max-width:640px;margin-left:auto;margin-right:auto}
 .ar-bar{justify-content:space-between}.ar-wallet{display:flex;align-items:center;gap:8px;font-size:18px}.ar-wallet b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--warn)}
-.ar-coin-ico{display:inline-block;animation:ar-bob 3s ease-in-out infinite}.ar-boost{border-color:var(--warn);color:var(--warn)}
+.coin-icon{display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:-.18em;flex:none}
+.ar-coin-ico{display:inline-block;animation:ar-bob 3s ease-in-out infinite}.ar-wallet .coin-icon{width:28px;height:28px}.ar-boost{border-color:var(--warn);color:var(--warn)}
 .ar-tabs{display:flex;gap:6px;flex-wrap:wrap}.ar-tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
 .ar-tab:hover{color:var(--text)}.ar-tab.on{background:var(--acc);border-color:var(--acc2);color:#fff}.ar-tab .n{margin-left:8px;font-size:11px;opacity:.75}
 .ar-games{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
@@ -165,7 +166,7 @@ header nav.top a:hover{background:var(--panel2)}
 .ar-reel.spin{animation:ar-spin .12s linear infinite}.ar-reel.land{animation:ar-land .4s cubic-bezier(.3,1.6,.5,1) both}
 .ar-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.ar-name{padding:10px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:600;transition:all .08s}.ar-name.hl{border-color:var(--warn);background:rgba(255,200,87,.2);transform:scale(1.06)}.ar-name.won{border-color:var(--ok);background:rgba(62,207,142,.25)}
 .ar-fx{display:flex;align-items:center;justify-content:center;gap:16px;min-height:120px;perspective:600px}
-.ar-coin3d{width:104px;height:104px;position:relative;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}.ar-coin3d .side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a3,#e0a82e);border:4px solid #b9851a;backface-visibility:hidden}.ar-coin3d .side.b{transform:rotateY(180deg)}
+.ar-coin3d{width:104px;height:104px;position:relative;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}.ar-coin3d .side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a3,#e0a82e);border:4px solid #b9851a;backface-visibility:hidden}.ar-coin3d .side .coin-icon{width:88%;height:88%;vertical-align:0}.ar-coin3d .side.b{transform:rotateY(180deg)}
 .ar-ball{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;background:#1b1f38;border:5px solid var(--line)}.ar-ball.rot{background:#b02a2a}.ar-ball.schwarz{background:#15161f;border-color:#5b6190}.ar-ball.grün{background:#1f8a56}.ar-ball.land{animation:ar-land .45s cubic-bezier(.3,1.6,.5,1) both}
 .ar-die{min-width:84px;height:84px;padding:0 10px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;background:#f4f5ff;color:#16182c;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.4)}.ar-die.roll{animation:ar-roll .14s linear infinite}.ar-die.win{background:#7dffc0;animation:ar-pulse .5s ease}
 .ar-fx .who{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600}.ar-fx .vs{color:var(--muted)}.ar-hand3{font-size:72px}.ar-hand3.wobble{animation:ar-wobble .28s ease-in-out infinite}.ar-hand3.win{animation:ar-pulse .5s ease;filter:drop-shadow(0 0 12px var(--ok))}.ar-hand3.tie{filter:grayscale(.3)}
@@ -285,6 +286,23 @@ const THEME_BACKGROUNDS = {
 const S = { token: null, tokenExpiresAt: 0, user: null, guilds: [], gid: null, guild: null, tab: "overview", view: null, work: "", confirm: false, log: [], cfg: {}, clientId: CONFIG.CLIENT_ID, activity: null, templates: null, siteConfig: DEFAULT_PUBLIC_CONFIG, teamToken: null };
 
 /* ---------- kleine Helfer ---------- */
+function textWithCoinIcons(value) {
+  const text = String(value), parts = text.split("🪙");
+  if (parts.length === 1) return document.createTextNode(text);
+  const fragment = document.createDocumentFragment();
+  parts.forEach((part, index) => {
+    if (part) fragment.append(document.createTextNode(part));
+    if (index < parts.length - 1) {
+      const icon = document.createElement("img");
+      icon.className = "coin-icon";
+      icon.src = "img/core-coin.png";
+      icon.alt = "";
+      icon.setAttribute("aria-hidden", "true");
+      fragment.append(icon);
+    }
+  });
+  return fragment;
+}
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -295,7 +313,7 @@ function h(tag, attrs, ...kids) {
     else if (k === "checked") el.checked = !!v;
     else el.setAttribute(k, v === true ? "" : v);
   }
-  for (const kid of kids.flat()) { if (kid == null || kid === false) continue; el.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+  for (const kid of kids.flat()) { if (kid == null || kid === false) continue; el.append(kid.nodeType ? kid : textWithCoinIcons(kid)); }
   return el;
 }
 function toast(text, bad) {
@@ -308,7 +326,7 @@ function md(text) {  // einfaches Markdown (**fett**, `code`) – ohne innerHTML
     if (!part) return;
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) frag.append(h("b", {}, part.slice(2, -2)));
     else if (part.startsWith("`") && part.endsWith("`") && part.length > 2) frag.append(h("code", {}, part.slice(1, -1)));
-    else frag.append(document.createTextNode(part));
+    else frag.append(textWithCoinIcons(part));
   });
   return frag;
 }
