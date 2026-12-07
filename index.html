@@ -1103,7 +1103,7 @@ function teamHeader(title, close) {
     h("h2", { id: "team-title" }, title),
     btn("Schließen", close, "sec sm"));
 }
-function openTeamPanel() {
+async function openTeamPanel() {
   const root = document.getElementById("team-root");
   const panel = h("section", { class: "team-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "team-title" });
   const close = () => { S.teamToken = null; root.replaceChildren(); };
@@ -1112,6 +1112,21 @@ function openTeamPanel() {
   if (!API) {
     panel.replaceChildren(teamHeader("🔒 TEAM", close),
       h("p", { class: "team-error" }, "Das Panel ist zurzeit nicht verfügbar. Bei Fragen melde dich bitte beim Support."));
+    return;
+  }
+  panel.replaceChildren(teamHeader("🔒 TEAM", close), h("p", { class: "hint" }, "Verbindung zum TEAM-Dienst wird geprüft …"));
+  const service = await backendRequest("/public/config");
+  if (!panel.isConnected) return;
+  if (!service.ok || !service.config) {
+    const message = service.status === 404
+      ? "Der verbundene Backend-Host unterstützt die TEAM-Anmeldung nicht (HTTP 404). Die API-Adresse ist erreichbar, aber der Bridge-Worker mit TEAM-Routen ist dort nicht eingerichtet. Benutzername und Passwort können das nicht beheben."
+      : "Der TEAM-Dienst konnte nicht geprüft werden: " + (service.error || "Ungültige Antwort vom Backend.");
+    panel.replaceChildren(
+      teamHeader("🔒 TEAM", close),
+      h("p", { class: "team-error", role: "alert" }, message),
+      h("p", { class: "hint" }, "Prüfe, dass CONFIG.API_BASE auf den veröffentlichten C.O.R.E.-Bridge-Worker mit TEAM-Unterstützung zeigt."),
+      btn("Verbindung erneut prüfen", openTeamPanel, "sec")
+    );
     return;
   }
   if (S.teamToken) loadTeamEditor(panel, close);
