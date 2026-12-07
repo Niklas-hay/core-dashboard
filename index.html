@@ -249,6 +249,7 @@ header nav.top a:hover{background:var(--panel2)}
 /* ===================== CONFIG – nur hier etwas ändern ===================== */
 const CONFIG = {
   API_BASE: "https://core-api.core-dashboard.workers.dev",   // Hier die öffentliche Cloudflare-Worker-HTTPS-URL eintragen.
+  TEAM_API_BASE: "",  // Eigene URL des Workers mit /team/*-Routen; leer = API_BASE verwenden.
   CLIENT_ID: "1560019510499483799",  // öffentliche Anwendungs-ID aus der Bot-Konfiguration (leer = der Bot nennt sie selbst)
   SITE_URL: "https://niklas-hay.github.io/core-dashboard/",   // Adresse der statischen Seiten (Befehle, Impressum, Datenschutz …) – wird für Links genutzt, wenn der Bot diese Seite selbst ausliefert
   SDK_URL: "/npm/@discord/embedded-app-sdk@2/+esm"   // nur für die Discord-Aktivität (der Bot reicht die Datei von jsDelivr durch)
@@ -257,6 +258,7 @@ const CONFIG = {
 const qs = new URLSearchParams(location.search);
 const IN_ACTIVITY = qs.has("frame_id");
 const API = IN_ACTIVITY ? "/.proxy" : String(CONFIG.API_BASE || "").replace(/\/+$/, "");
+const TEAM_API = IN_ACTIVITY ? API : String(CONFIG.TEAM_API_BASE || CONFIG.API_BASE || "").replace(/\/+$/, "");
 const HOSTED_WITHOUT_API = !IN_ACTIVITY && !CONFIG.API_BASE && location.hostname.endsWith(".github.io");   // reine Webseite ohne Bot-Anbindung
 const ON_STATIC_SITE = location.protocol === "file:" || location.hostname.endsWith(".github.io");   // dort liegen befehle.html, impressum.html … direkt neben dieser Seite
 function pageUrl(name) { return ON_STATIC_SITE || !CONFIG.SITE_URL ? name : String(CONFIG.SITE_URL).replace(/\/*$/, "/") + name; }   // vom Bot ausgeliefert: Links zeigen auf die Seite bei GitHub Pages
@@ -1051,11 +1053,11 @@ function renderLog() {
 /* ---------- Seiten ---------- */
 async function backendRequest(path, options) {
   options = options || {};
-  if (!API) return { ok: false, error: "Das sichere Website-Backend ist noch nicht verbunden." };
+  if (!TEAM_API) return { ok: false, error: "Der TEAM-Dienst ist noch nicht verbunden." };
   const headers = { "Content-Type": "application/json" };
   if (options.token) headers.Authorization = "Bearer " + options.token;
   try {
-    const response = await fetch(API + path, {
+    const response = await fetch(TEAM_API + path, {
       method: options.method || "GET",
       headers,
       body: options.body ? JSON.stringify(options.body) : undefined,
