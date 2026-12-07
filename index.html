@@ -499,9 +499,28 @@ function fileToB64(file) {
 
 /* ---------- Bausteine ---------- */
 const TEXTISH = ["TextChannel", "NewsChannel"], VOICEISH = ["VoiceChannel", "StageChannel"];
+function channelGroups(types) {
+  const categories = S.guild.categories || [];
+  const channels = S.guild.channels.filter(c => types.includes(c.type));
+  const categoryIds = new Set(categories.map(c => String(c.id)));
+  const groups = [];
+  const uncategorized = channels.filter(c => !categoryIds.has(String(c.category)));
+  if (uncategorized.length) groups.push({ category: null, channels: uncategorized });
+  for (const category of categories) {
+    const members = channels.filter(c => String(c.category) === String(category.id));
+    if (members.length) groups.push({ category, channels: members });
+  }
+  return groups;
+}
+function orderedGuildChannels(types) {
+  return channelGroups(types).flatMap(group => group.channels);
+}
 function chSel(types, empty) {
-  return h("select", {}, h("option", { value: "" }, empty || "— wählen —"),
-    S.guild.channels.filter(c => types.includes(c.type)).map(c => h("option", { value: c.id }, (VOICEISH.includes(c.type) ? "🔊 " : "# ") + c.name)));
+  const option = c => h("option", { value: c.id }, (VOICEISH.includes(c.type) ? "🔊 " : "# ") + c.name);
+  const options = channelGroups(types).map(group => group.category
+    ? h("optgroup", { label: group.category.name }, group.channels.map(option))
+    : h("optgroup", { label: "Ohne Kategorie" }, group.channels.map(option)));
+  return h("select", {}, h("option", { value: "" }, empty || "— wählen —"), options);
 }
 function catSel(empty) { return h("select", {}, h("option", { value: "" }, empty || "— keine —"), S.guild.categories.map(c => h("option", { value: c.id }, c.name))); }
 function roleSel(multiple, empty) {
@@ -1586,7 +1605,7 @@ async function openGuild(id) {
   const r = await api("/api/guilds/" + id);
   if (!r.ok) { toast(r.error || "Server nicht ladbar", true); S.gid = null; render(); return; }
   S.guild = r; const act = S.activity && S.activity.channelId;
-  S.work = (act && r.channels.some(c => c.id === act)) ? act : ((r.channels.find(c => c.type === "TextChannel") || {}).id || "");
+  S.work = (act && r.channels.some(c => c.id === act)) ? act : ((orderedGuildChannels(["TextChannel"]).find(c => c.type === "TextChannel") || {}).id || "");
   render();
 }
 function pageLogin() {
