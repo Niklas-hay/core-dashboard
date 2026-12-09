@@ -268,6 +268,7 @@ const ON_STATIC_SITE = location.protocol === "file:" || location.hostname.endsWi
 function pageUrl(name) { return ON_STATIC_SITE || !CONFIG.SITE_URL ? name : String(CONFIG.SITE_URL).replace(/\/*$/, "/") + name; }   // vom Bot ausgeliefert: Links zeigen auf die Seite bei GitHub Pages
 document.querySelectorAll('a[href$=".html"]').forEach(a => { const v = a.getAttribute("href"); if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) a.setAttribute("href", pageUrl(v)); });
 const DEFAULT_PUBLIC_CONFIG = {
+  configVersion: 2,
   brandName: "C.O.R.E.", headline: "Dein Discord-Server, besser organisiert.",
   heroKicker: "🤖 Discord · Community-Werkzeuge",
   description: "Tickets, Moderation, Schutz und praktische Werkzeuge – an einem Ort.",
@@ -1145,6 +1146,15 @@ async function openTeamPanel() {
       teamHeader("🔒 TEAM", close),
       h("p", { class: "team-error", role: "alert" }, message),
       h("p", { class: "hint" }, "Prüfe, dass CONFIG.API_BASE auf den veröffentlichten C.O.R.E.-Bridge-Worker mit TEAM-Unterstützung zeigt."),
+      btn("Verbindung erneut prüfen", openTeamPanel, "sec")
+    );
+    return;
+  }
+  if (service.config.configVersion !== DEFAULT_PUBLIC_CONFIG.configVersion) {
+    panel.replaceChildren(
+      teamHeader("🔒 TEAM", close),
+      h("p", { class: "team-error", role: "alert" }, "Der TEAM-Worker ist noch nicht auf die neue Bearbeitungsversion aktualisiert. Deine Änderungen werden deshalb noch nicht sicher gespeichert."),
+      h("p", { class: "hint" }, "Veröffentliche zuerst den aktuellen Worker aus dem C.O.R.E.-Bridge-Paket. In Cloudflare müssen außerdem TEAM_USERNAME und TEAM_PASSWORD als Secrets gesetzt sein."),
       btn("Verbindung erneut prüfen", openTeamPanel, "sec")
     );
     return;
