@@ -249,7 +249,7 @@ header nav.top a:hover{background:var(--panel2)}
 /* ===================== CONFIG – nur hier etwas ändern ===================== */
 const CONFIG = {
   API_BASE: "https://core-api.core-dashboard.workers.dev",   // Hier die öffentliche Cloudflare-Worker-HTTPS-URL eintragen.
-  TEAM_API_BASE: "",  // Eigene URL des Workers mit /team/*-Routen; leer = API_BASE verwenden.
+  TEAM_API_BASE: "https://core-team.core-dashboard.workers.dev",  // Eigene URL des Workers mit /team/*-Routen; leer = API_BASE verwenden.
   CLIENT_ID: "1560019510499483799",  // öffentliche Anwendungs-ID aus der Bot-Konfiguration (leer = der Bot nennt sie selbst)
   SITE_URL: "https://niklas-hay.github.io/core-dashboard/",   // Adresse der statischen Seiten (Befehle, Impressum, Datenschutz …) – wird für Links genutzt, wenn der Bot diese Seite selbst ausliefert
   SDK_URL: "/npm/@discord/embedded-app-sdk@2/+esm"   // nur für die Discord-Aktivität (der Bot reicht die Datei von jsDelivr durch)
